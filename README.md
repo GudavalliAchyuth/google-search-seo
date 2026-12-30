@@ -1,8 +1,8 @@
 # Google Search SEO for Claude
 
-**Catch indexing mistakes before launch and explain changes in Search Console clicks.** Run the checks in Claude Code, upload the skill to Claude.ai or use Python locally.
+**Catch indexing mistakes before launch and investigate changes in Search Console clicks.** Run the skill in Claude Code or Claude.ai. The Python examples work offline without an account or API key.
 
-[Download the Claude.ai ZIP](https://github.com/Paul030508/google-search-seo/releases/latest/download/google-search-seo.zip) · [Deutsch](docs/README.de.md) · [Try the examples](#try-it-without-an-account) · [Contribute](CONTRIBUTING.md)
+[Download the Claude.ai ZIP](https://github.com/Paul030508/google-search-seo/releases/latest/download/google-search-seo.zip) · [Deutsch](docs/README.de.md) · [Run locally](#try-it-without-an-account) · [Contribute](CONTRIBUTING.md)
 
 [![Validate skill](https://github.com/Paul030508/google-search-seo/actions/workflows/validate.yml/badge.svg)](https://github.com/Paul030508/google-search-seo/actions/workflows/validate.yml)
 [![Latest release](https://img.shields.io/github/v/release/Paul030508/google-search-seo?color=226054)](https://github.com/Paul030508/google-search-seo/releases/latest)
@@ -10,6 +10,12 @@
 ![Example release review. The pricing page needs to be found. The preview should stay excluded. Both carry noindex.](docs/preview.png)
 
 ## Install
+
+| Where you work | Start here |
+|---|---|
+| A site repository | [Install in Claude Code](#claude-code) to inspect a build in context. |
+| A chat with files | [Upload the skill ZIP](#claudeai) and attach HTML or two CSVs. |
+| A local terminal | [Try the Python examples](#try-it-without-an-account) with fictional data. |
 
 ### Claude Code
 
@@ -86,6 +92,6 @@ A static HTML check cannot prove the live HTTP status, Google's chosen canonical
 
 **Have a false positive?** [Report a minimal example](https://github.com/Paul030508/google-search-seo/issues/new?template=bug.yml). A few lines of fictional HTML plus the expected result are enough. Please keep client data, access tokens and real exports private.
 
-[Contribution guide](CONTRIBUTING.md) · [Security](SECURITY.md) · [Release history](CHANGELOG.md)
+[First contributions](CONTRIBUTING.md#first-contributions) · [Community guidelines](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Release history](CHANGELOG.md)
 
 Created and maintained by [Paul030508](https://github.com/Paul030508). Original project code and text are available under the [MIT license](LICENSE). Archived Google text and its code samples have [separate attribution and license terms](skills/google-search-seo/references/attribution.md). This independent project is unaffiliated with Google and Anthropic.

@@ -33,3 +33,15 @@ The handbook cites archived files by line number. For a changed Google rule, ope
 ## Review and releases
 
 [Paul030508](https://github.com/Paul030508) maintains this project and decides which changes are merged and released. Contributors retain copyright in their own work. Submit original contributions under the [MIT license](LICENSE). Identify any third-party material and its terms. Disclose security issues [privately](SECURITY.md).
+
+## First contributions
+
+Pick one of these small changes, check for existing work and say how you verified it.
+
+| Idea | What would make it useful |
+|---|---|
+| A French Search Console sample | Confirm the real header names, then write two fictional rows and a test for an unknown header. |
+| A multilingual release check | Supply two fictional pages with reciprocal language links and a broken version that changes only one URL. |
+| A Windows quick start | Test the commands in PowerShell, including a checkout path with spaces. Include the Python version and expected output. |
+
+The browser examples live in [docs/index.html](docs/index.html). Open the file directly. Toggle both page directives, retest, compare the two CSV scopes and switch languages. Keep the example offline and aligned with the Python output. Follow the [community guidelines](CODE_OF_CONDUCT.md).

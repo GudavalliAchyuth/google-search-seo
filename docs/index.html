@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Search SEO for Claude · Interactive examples</title>
+  <meta name="description" content="Try a noindex release check and compare Search Console clicks in two sample exports. Install the skill in Claude Code or Claude.ai, or run the checks with Python.">
+  <meta name="theme-color" content="#f6f6ed">
+  <meta property="og:title" content="Google Search SEO for Claude">
+  <meta property="og:description" content="Two pages have noindex. Which one would you change? Try a release check without an account.">
+  <link rel="canonical" href="https://paul030508.github.io/google-search-seo/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Paul030508/google-search-seo/main/docs/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143a33'/%3E%3Cpath d='M39 40L53 54M19 27l6 6 12-13' fill='none' stroke='%23e8ff9a' stroke-width='5'/%3E%3Ccircle cx='27' cy='27' r='18' fill='none' stroke='%23e8ff9a' stroke-width='5'/%3E%3C/svg%3E">
+  <style>
+    :root{--ink:#113932;--paper:#f6f6ed;--lime:#e6ff99;--muted:#43655d;--line:#cbd5c8;--warn:#ffc198;--dim:#c4ddd1;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+    [hidden]{display:none!important}
+    a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+    button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+    button,a{touch-action:manipulation}
+    :focus-visible{outline:3px solid #2185dd;outline-offset:4px}
+    h1,h2,p{margin:0}code,pre{font-family:var(--mono)}
+    .wrap{width:min(1190px,90%);margin:auto}
+    header,header nav,.brand,.controls,.panel-head,.row,.result,.foot,.switch,.baseline,.actions,.copyline{display:flex;align-items:center}
+    header,.panel-head,.result,.foot,.copyline,.row,.baseline{justify-content:space-between}
+    header{padding:27px 0;border-bottom:1px solid var(--line);gap:10px}
+    .brand{gap:13px;font-size:21px;font-weight:720;letter-spacing:-.7px;line-height:1.04}
+    .brand svg{width:45px;flex-shrink:0}
+    header nav{gap:25px;font-weight:640;font-size:15px}
+    nav a,.cta{text-decoration:none}nav a:hover{text-decoration:underline}
+    #lang{border:1px solid #aebfb4;border-radius:8px;padding:8px 13px;font-size:14px}
+    #lang:hover,.tabs button:hover{background:#e8ecdf}
+    main>section:first-child{display:grid;grid-template-columns:0.91fr 1.09fr;align-items:center;gap:6%;padding:clamp(55px,7vw,100px) 0}
+    .eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:1.6px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+    .eyebrow:before{content:"";height:9px;width:9px;background:#417761;border-radius:50%}
+    h1{font-size:clamp(56px,6.35vw,90px);line-height:1.02;letter-spacing:-.047em;margin:28px 0 25px}
+    h1 em{display:block;color:#2c6253;font:italic .97em/1.12 Georgia,serif;letter-spacing:-.046em}
+    .intro{color:var(--muted);max-width:435px;font-size:clamp(18px,1.58vw,21px)}
+    .actions{gap:22px;margin-top:35px;font-weight:620;font-size:16px;flex-wrap:wrap}
+    .cta,#fix{display:inline-flex;align-items:center;justify-content:center;gap:14px;font-weight:650;border-radius:12px;padding:15px 20px}
+    .cta{color:white;background:var(--ink)}.cta:hover{background:#23594c}
+    .panel{background:#103630;color:#f4faf4;padding:24px 30px 28px;border-radius:24px;min-width:0;box-shadow:0 10px 0 #dce5d2}
+    .panel button:focus-visible{outline-color:#a9daff}
+    .controls{gap:4px;font-size:15px;font-weight:600;flex-wrap:wrap}
+    .panel-head{padding-bottom:20px;gap:6px;border-bottom:1px solid #406159}
+    .panel-head button{border-radius:8px;padding:10px 13px;color:var(--dim)}
+    .panel-head button:hover{background:#254b42}
+    .panel-head button[aria-pressed=true]{color:white;background:#31564c}
+    #reset{display:flex;align-items:center;justify-content:center;min-height:42px}
+    #reset svg{width:20px}
+    .panel h2{font-size:clamp(22px,2.1vw,28px);line-height:1.18;font-weight:620;letter-spacing:-.7px;margin:26px 0 7px}
+    .sub,.row p,.fine{color:var(--dim);font-size:15px}
+    .row{gap:12px;padding:22px 0;border-bottom:1px solid #406159}
+    .row code{font-size:22px;font-weight:650;letter-spacing:-.8px}
+    .row p{margin:4px 0 0}
+    .switch{gap:10px;font:15px var(--mono);min-height:46px;color:var(--dim)}
+    .switch b{display:inline-flex;align-items:center;width:45px;height:26px;background:#648179;border-radius:14px;padding:4px}
+    .switch b:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#102e29;transition:transform .18s ease}
+    .switch[aria-checked=true] b:before{transform:translateX(19px)}
+    .switch[aria-checked=true] b{background:#ecf4e3}
+    .result{padding-top:23px;gap:12px}
+    .result strong{color:var(--warn);font-size:19px}
+    .result p{margin-top:4px;font-size:15px}
+    .good strong{color:var(--lime)}
+    #fix{font-size:15px;background:var(--lime);color:var(--ink);padding:12px 16px;flex:none}
+    #fix:hover{background:#efffc2}
+    .small-link{display:inline-block;font-size:14px;color:var(--dim);margin-top:21px}
+    .scope{display:flex;flex-wrap:wrap;gap:16px;margin:21px 0;font-size:15px}
+    .scope label{display:flex;align-items:center;gap:7px;cursor:pointer}
+    input{accent-color:var(--lime);width:18px;height:18px;margin:0}
+    .bar{display:grid;grid-template-columns:74px 1fr 40px;gap:12px;align-items:center;font-size:15px;margin-top:14px}
+    .bar b{text-align:right;font:19px var(--mono)}
+    .bar div{border-radius:5px;background:#2e5148;overflow:hidden}
+    .bar i{display:block;height:19px;background:#91b8a8;transition:width .25s ease}
+    #afterBar{background:var(--lime)}
+    .change{border-top:1px solid #406159;margin:26px 0 6px;padding-top:20px;font-size:22px;color:var(--warn);font-weight:620}
+    #install{padding:48px 0 55px;border-top:1px solid var(--line);display:grid;grid-template-columns:.75fr 1.25fr;gap:5%;scroll-margin-top:16px}
+    #install h2{font-size:clamp(33px,3.8vw,48px);line-height:1.07;letter-spacing:-.04em}
+    #install p{color:var(--muted);margin:14px 0}
+    .tabs{gap:8px;margin-bottom:17px}
+    .tabs button{border-radius:9px;padding:9px 14px}
+    .tabs button[aria-pressed=true]{background:var(--ink);color:white}
+    .box{min-width:0}
+    .copyline{gap:14px;background:#e6ebdf;padding:19px 20px;border-radius:13px}
+    pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14px;min-width:0}
+    .copyline button{padding:9px 12px;font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-weight:600;flex-shrink:0}
+    #install .copyline+p{font-size:15px}
+    .foot{font-size:14px;border-top:1px solid var(--line);color:var(--muted);padding:24px 0 36px;gap:20px;flex-wrap:wrap}
+    @media(max-width:970px){
+      main>section:first-child{grid-template-columns:1fr;gap:42px;padding:58px 0}
+      .wrap{max-width:680px}h1{font-size:clamp(53px,10.5vw,79px);margin:18px 0}
+      .intro{max-width:570px}.actions{margin-top:24px}
+      #install{grid-template-columns:1fr;gap:20px}
+    }
+    @media(max-width:570px){
+      .wrap{width:91%}header{padding:18px 0}.brand{font-size:16px;gap:8px;max-width:205px}.brand svg{width:37px}
+      header nav{gap:13px;font-size:14px}#lang{padding:7px 10px}
+      main>section:first-child{padding:36px 0 44px;gap:32px}
+      h1{font-size:clamp(38px,11.6vw,63px)}.intro{font-size:17px}
+      .panel{padding:15px 17px 22px;border-radius:18px}
+      .panel-head{padding-bottom:12px}.panel-head button{padding:10px 8px;font-size:14px}
+      .panel h2{margin-top:20px}.row{padding:16px 0}.row code{font-size:18px}
+      .row p,.sub,.result p,.fine{font-size:14px}
+      .switch{flex-direction:column-reverse;font-size:13px;gap:6px;padding:4px}
+      .result{align-items:flex-start;flex-direction:column}.result #fix{width:100%}
+      .actions{gap:18px;font-size:15px}.cta{padding:13px 15px}
+      .tabs{gap:1px}.tabs button{padding:10px 9px;font-size:14px}
+      .copyline{align-items:start;flex-direction:column;padding:15px}pre{font-size:13px}
+      .foot{gap:10px}.scope{gap:9px;flex-direction:column}#install{padding:32px 0}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#143a33"/>
+        <path d="M39 40L53 54M19 27l6 6 12-13" fill="none" stroke="#e8ff9a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="27" cy="27" r="18" fill="none" stroke="#e8ff9a" stroke-width="5"/>
+      </svg>
+      Google Search SEO
+    </div>
+    <nav>
+      <button hidden id="lang" lang="de" aria-label="Deutsch">DE</button>
+      <a href="https://github.com/Paul030508/google-search-seo">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <div>
+        <p class="eyebrow" data-de="Ein Skill für Claude">A skill for Claude</p>
+        <h1><span data-de="SEO prüfen">Check SEO</span> <em data-de="vor dem Start.">before launch.</em></h1>
+        <p class="intro" data-de="Finde Seiten, die versehentlich aus der Suche ausgeschlossen sind. Vergleiche Klicks aus der Search Console. Probiere beides mit Beispieldaten aus.">Spot pages accidentally excluded from search. Compare clicks across Search Console exports. Try both checks with sample data.</p>
+        <div class="actions">
+          <a class="cta" href="#install"><span data-de="Skill installieren">Get the skill</span> ↓</a>
+          <a href="https://github.com/Paul030508/google-search-seo/releases/latest/download/google-search-seo.zip" data-de="ZIP für Claude.ai">Claude.ai ZIP</a>
+        </div>
+      </div>
+      <noscript>
+        <p>Enable JavaScript for the interactive examples or <a href="https://github.com/Paul030508/google-search-seo#try-it-without-an-account">run the Python checks offline</a>.</p>
+      </noscript>
+      <div class="panel" id="demo" hidden>
+        <div class="panel-head">
+          <div class="controls">
+            <button data-panel="launch" aria-controls="launch" aria-pressed="true" data-de="Indexierung">Indexing</button>
+            <button data-panel="clicks" aria-controls="clicks" aria-pressed="false">Search Console</button>
+          </div>
+          <button id="reset" aria-label="Reset example" title="Reset example">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11a9 9 0 1 1 2.4 7.1M3 4v7h7"/>
+            </svg>
+          </button>
+        </div>
+        <div id="launch">
+          <h2 data-de="Wo gehört noindex hin?">Which page needs noindex?</h2>
+          <p class="sub" data-de="Schalte die Anweisung im Beispiel-HTML ein oder aus.">Toggle the directive in the sample HTML.</p>
+          <div class="row">
+            <div><code>/pricing/</code><p data-de="Die Preisseite soll in die Suche.">Customers should find pricing in search.</p></div>
+            <button class="switch" id="pricing" role="switch" aria-label="noindex /pricing/" aria-checked="true">noindex<b></b></button>
+          </div>
+          <div class="row">
+            <div><code>/preview/</code><p data-de="Die Vorschau soll nicht in die Suche.">Keep the preview out of search.</p></div>
+            <button class="switch" id="preview" role="switch" aria-label="noindex /preview/" aria-checked="true">noindex<b></b></button>
+          </div>
+          <div class="result" id="verdict">
+            <div role="status" aria-atomic="true"><strong id="summary"></strong><p id="reason"></p></div>
+            <button id="fix"></button>
+          </div>
+          <a class="small-link" href="https://github.com/Paul030508/google-search-seo/tree/main/examples/site" data-de="Beispiel-HTML ansehen ↗">See the sample HTML ↗</a>
+        </div>
+        <div id="clicks" hidden>
+          <h2 data-de="Sind die Klicks wirklich gesunken?">Did clicks really drop?</h2>
+          <p class="sub" data-de="Vergleiche die Suchanfragen aus zwei CSV-Dateien.">Compare the queries in two CSV exports.</p>
+          <div class="scope">
+            <label><input type="radio" name="scope" value="all" checked><span data-de="Alle exportierten Zeilen">All exported rows</span></label>
+            <label><input type="radio" name="scope" value="both"><span data-de="Nur gemeinsame Anfragen">Only shared queries</span></label>
+          </div>
+          <div class="bar"><span data-de="Vorher">Before</span><div><i id="beforeBar"></i></div><b id="before"></b></div>
+          <div class="bar"><span data-de="Nachher">After</span><div><i id="afterBar"></i></div><b id="after"></b></div>
+          <div role="status" aria-atomic="true"><p class="change" id="change"></p><p class="fine" id="why"></p></div>
+          <a class="small-link" href="https://github.com/Paul030508/google-search-seo/tree/main/examples/traffic" data-de="Beide CSV-Dateien ansehen ↗">See both CSVs ↗</a>
+        </div>
+      </div>
+    </section>
+    <section id="install">
+      <div>
+        <h2 data-de="Selbst testen">Run it yourself</h2>
+        <p data-de="Das Beispiel vergleicht HTML mit dem Ziel der Seite. Ob Google sie tatsächlich indexiert, lässt sich daraus allein nicht ablesen.">The example checks HTML against each page’s goal. It can’t tell you whether Google has indexed the page.</p>
+      </div>
+      <div class="box">
+        <div class="tabs controls">
+          <button data-panel="code" aria-pressed="true" aria-controls="code">Claude Code</button>
+          <button data-panel="web" aria-pressed="false" aria-controls="web">Claude.ai</button>
+          <button data-panel="local" aria-pressed="false" aria-controls="local">Python</button>
+        </div>
+        <div id="code">
+          <div class="copyline"><pre><code>/plugin marketplace add Paul030508/google-search-seo
+/plugin install google-search-seo@google-search-seo</code></pre><button data-copy data-de="Kopieren">Copy</button></div>
+          <p data-de="Gib die Befehle nacheinander in Claude Code ein und öffne eine neue Sitzung in deinem Projekt.">Enter each command separately in Claude Code. Then open a new session in your project.</p>
+        </div>
+        <div id="web" hidden>
+          <p><a href="https://github.com/Paul030508/google-search-seo/releases/latest/download/google-search-seo.zip" data-de="Skill-ZIP herunterladen">Download the skill ZIP</a></p>
+          <p data-de="Aktiviere die Codeausführung und lade die ZIP als benutzerdefinierten Skill hoch. Hänge eine HTML-Datei oder zwei vergleichbare CSV-Exporte an.">Enable code execution and upload the ZIP as a custom skill. Attach an HTML file or two comparable CSV exports.</p>
+          <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" data-de="Anleitung von Anthropic ↗">Anthropic’s instructions ↗</a>
+        </div>
+        <div id="local" hidden>
+          <div class="copyline"><pre><code>git clone https://github.com/Paul030508/google-search-seo.git
+cd google-search-seo
+python3 tools/check_examples.py</code></pre><button data-copy data-de="Kopieren">Copy</button></div>
+          <p data-de="Erfordert Git und Python ab 3.9. Nach dem Klonen laufen die Beispiele offline. Die Prüfung arbeitet mit einer temporären Kopie.">Requires Git and Python 3.9+. After cloning, both examples run offline. The retest uses a temporary copy.</p>
+        </div>
+        <noscript><a href="https://github.com/Paul030508/google-search-seo#install">All installation options</a></noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <span><span data-de="Ein unabhängiges Projekt von">An independent project by</span> <a href="https://github.com/Paul030508">Paul030508</a></span>
+    <a href="https://github.com/Paul030508/google-search-seo/issues/new?template=bug.yml" data-de="Fehlalarm melden ↗">Report a false positive ↗</a>
+  </footer>
+</div>
+<script>
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const all = selector => document.querySelectorAll(selector);
+  const params = new URLSearchParams(location.search);
+  let de = params.get("lang") === "de";
+  const t = (en, german) => de ? german : en;
+  const switches = [byId("pricing"), byId("preview")];
+  const checked = node => node.getAttribute("aria-checked") === "true";
+  const setSwitch = (node, state) => node.setAttribute("aria-checked", String(state));
+
+  function renderLaunch() {
+    const [pricing, preview] = switches.map(checked);
+    const count = Number(pricing) + Number(!preview);
+    byId("verdict").classList.toggle("good", !count);
+    byId("summary").textContent = count === 1
+      ? t("1 HTML conflict", "1 Konflikt im HTML")
+      : count + t(" HTML conflicts", " Konflikte im HTML");
+    const explanations = [
+      t("Pricing is clear. The preview keeps noindex.", "Nur die Vorschau hat noch noindex."),
+      t("Add noindex to the preview.", "Setze noindex auf der Vorschau."),
+      t("Remove noindex from pricing.", "Entferne noindex auf der Preisseite."),
+      t("Move noindex from pricing to the preview.", "Verschiebe noindex von der Preisseite zur Vorschau.")
+    ];
+    byId("reason").textContent = explanations[Number(pricing) * 2 + Number(!preview)];
+    byId("fix").textContent = count ? t("Fix example", "Korrigieren") : t("Try again", "Zurücksetzen");
+  }
+  switches.forEach(node => node.onclick = () => {
+    setSwitch(node, !checked(node));
+    renderLaunch();
+  });
+  byId("fix").onclick = () => {
+    setSwitch(switches[0], !checked(switches[0]) && checked(switches[1]));
+    setSwitch(switches[1], true);
+    renderLaunch();
+  };
+
+  // Query and click columns from examples/traffic. Missing rows have no observed value.
+  const exportsByPeriod = [{"tea":8,"coffee":92},{"tea":12,"cocoa":3}];
+  function renderClicks() {
+    const shared = document.querySelector('input[value="both"]').checked;
+    const values = exportsByPeriod.map(rows => Object.entries(rows)
+      .filter(([name]) => !shared || exportsByPeriod.every(period => name in period))
+      .reduce((sum, [, clicks]) => sum + clicks, 0));
+    const max = Math.max(...values);
+    ["before", "after"].forEach((key, index) => {
+      byId(key).textContent = values[index];
+      byId(key + "Bar").style.width = (100 * values[index] / max) + "%";
+    });
+    const delta = values[1] - values[0];
+    byId("change").textContent = (delta > 0 ? "+" : "") + delta + t(" clicks", " Klicks");
+    byId("change").style.color = delta > 0 ? "var(--lime)" : "var(--warn)";
+    byId("why").textContent = shared
+      ? t("Only “tea” appears in both files. Its gain doesn’t prove the whole site grew. Check report totals and filters.",
+          "Nur „tea“ steht in beiden Dateien. Der Zuwachs belegt keinen Anstieg für die ganze Website. Prüfe Summen und Filter.")
+      : t("“coffee” had 92 clicks, then disappeared from the export. The later count is unknown. Try only shared queries.",
+          "„coffee“ hatte 92 Klicks. Die Zeile fehlt im zweiten Export. Der neue Wert ist unbekannt. Vergleiche die gemeinsamen Anfragen.");
+  }
+  all("input[name=scope]").forEach(node => node.onchange = renderClicks);
+  byId("reset").onclick = () => {
+    switches.forEach(node => setSwitch(node, true));
+    document.querySelector('input[value="all"]').checked = true;
+    renderLaunch();
+    renderClicks();
+  };
+  all("[data-panel]").forEach(button => button.onclick = () => {
+    button.parentElement.querySelectorAll("[data-panel]").forEach(item => {
+      item.setAttribute("aria-pressed", String(item === button));
+      byId(item.dataset.panel).hidden = item !== button;
+    });
+  });
+  function renderLanguage() {
+    document.documentElement.lang = de ? "de" : "en";
+    document.title = t("Google Search SEO for Claude · Interactive examples", "Google Search SEO für Claude · Interaktive Beispiele");
+    all("[data-de]").forEach(node => {
+      if (!node.dataset.en) node.dataset.en = node.textContent;
+      node.textContent = t(node.dataset.en, node.dataset.de);
+    });
+    byId("lang").textContent = t("DE", "EN");
+    byId("lang").lang = t("de", "en");
+    byId("lang").setAttribute("aria-label", t("Deutsch", "English"));
+    const reset = byId("reset");
+    reset.title = t("Reset example", "Beispiel zurücksetzen");
+    reset.setAttribute("aria-label", reset.title);
+    renderLaunch();
+    renderClicks();
+  }
+  byId("lang").onclick = () => { de = !de; renderLanguage(); };
+  all("[data-copy]").forEach(button => button.onclick = async () => {
+    const pre = button.previousElementSibling;
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      button.textContent = t("Copied", "Kopiert");
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(pre);
+      button.textContent = t("Selected", "Markiert");
+    }
+    setTimeout(() => { button.textContent = t("Copy", "Kopieren"); }, 2000);
+  });
+  renderLanguage();
+  if (params.get("demo") === "clicks") document.querySelector('[data-panel="clicks"]').click();
+  byId("lang").hidden = false;
+  byId("demo").hidden = false;
+</script>
+</body>
+</html>

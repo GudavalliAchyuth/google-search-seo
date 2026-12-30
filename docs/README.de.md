@@ -35,6 +35,13 @@ Der erste Test prüft zwei Seiten mit identischem `noindex`. Auf der Preisseite 
 
 Die [Einzelbefehle](../README.md#try-it-without-an-account) zeigen die vollständigen Ausgaben. Die HTML-Prüfung kann keine Aussage über den tatsächlichen Indexstatus treffen. Die [Quellenübersicht](../skills/google-search-seo/references/attribution.md) verlinkt auf die aktuellen Originalseiten.
 
+| Ausgewertete Suchanfragen | Vorher | Nachher | Änderung |
+|---|---:|---:|---:|
+| Alle exportierten Zeilen | 100 | 15 | −85 |
+| Nur „tea“, in beiden Dateien enthalten | 8 | 12 | +4 |
+
+Für „coffee“ stehen in der ersten Datei 92 Klicks. Die Zeile fehlt im zweiten Export. Der spätere Wert ist unbekannt. Prüfe deshalb Zeitraum, Filter und Gesamtsumme im Bericht, bevor du auf einen Verlust für die gesamte Website schließt.
+
 ## Etwas entdeckt?
 
 Meldungen auf Deutsch und Englisch sind willkommen. Ein kleines erfundenes Beispiel genügt. Bitte keine Kundendaten, Zugangsdaten oder echten Exporte veröffentlichen. [Fehler melden](https://github.com/Paul030508/google-search-seo/issues/new?template=bug.yml)
