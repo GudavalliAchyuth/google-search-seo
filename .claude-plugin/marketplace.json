@@ -1,0 +1,14 @@
+{
+  "name": "google-search-seo",
+  "description": "Audits, fixes and improves how websites appear in organic Google Search.",
+  "owner": {
+    "name": "Paul030508"
+  },
+  "plugins": [
+    {
+      "name": "google-search-seo",
+      "source": "./",
+      "description": "Audits, fixes and improves how websites appear in organic Google Search."
+    }
+  ]
+}

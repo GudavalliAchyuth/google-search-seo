@@ -1,0 +1,16 @@
+{
+  "name": "google-search-seo",
+  "version": "8.2.2",
+  "description": "Audits, fixes and improves how websites appear in organic Google Search.",
+  "author": {
+    "name": "Paul030508"
+  },
+  "repository": "https://github.com/Paul030508/google-search-seo",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "google-search",
+    "search-console",
+    "structured-data"
+  ]
+}

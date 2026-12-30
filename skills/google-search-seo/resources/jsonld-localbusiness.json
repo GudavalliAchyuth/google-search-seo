@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Musterbetrieb GmbH",
+  "url": "https://example.com/",
+  "telephone": "+49-0000-000000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Musterstraße 1",
+    "postalCode": "96450",
+    "addressLocality": "Coburg",
+    "addressCountry": "DE"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00:00",
+      "closes": "17:00:00"
+    }
+  ]
+}

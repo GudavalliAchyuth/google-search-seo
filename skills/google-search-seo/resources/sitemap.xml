@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Include only canonical, indexable HTTP 200 URLs (max 50,000 URLs / 50 MB per file). -->
+  <url>
+    <loc>https://example.com/</loc>
+  </url>
+  <url>
+    <loc>https://example.com/preise/</loc>
+  </url>
+</urlset>

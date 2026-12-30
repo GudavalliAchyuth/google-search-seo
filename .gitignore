@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.skill
+*.zip
+dist/
+.env
+.env.*
+*.pem
+*.key
+.venv/
+node_modules/
+.claude/
+.idea/
+.vscode/
+Thumbs.db
+._*

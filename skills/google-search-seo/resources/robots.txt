@@ -1,0 +1,13 @@
+# Place at root origin: https://example.com/robots.txt (UTF-8, max 500 KiB)
+# Note: Never use robots.txt to hide private data or implement noindex.
+
+User-agent: *
+Allow: /
+# Disallow: /intern/
+
+# Optional: restrict covered AI foundation-model training & non-Search grounding
+# without affecting Google Search inclusion (see references/controls.md, G076):
+# User-agent: Google-Extended
+# Disallow: /
+
+Sitemap: https://example.com/sitemap.xml
