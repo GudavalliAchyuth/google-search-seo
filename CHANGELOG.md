@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.2.3
+
+- Read French query CSVs and ZIPs alongside English and German exports. Reject repeated CTR and position columns before comparing counts.
+- Add a [two-language site](examples/hreflang/) to reproduce a missing return link and a [PowerShell quick start](examples/README.md#windows).
+- Include the author in the standalone skill metadata and check the package credits at build time.
+
 ## 8.2.2
 
 First public release from this repository. The Claude Code plugin and the standalone Claude.ai ZIP share one skill folder.

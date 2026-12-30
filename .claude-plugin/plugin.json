@@ -1,9 +1,10 @@
 {
   "name": "google-search-seo",
-  "version": "8.2.2",
-  "description": "Audits, fixes and improves how websites appear in organic Google Search.",
+  "version": "8.2.3",
+  "description": "Check which pages a release excludes from search and compare clicks in Search Console exports.",
   "author": {
-    "name": "Paul030508"
+    "name": "Paul030508",
+    "url": "https://github.com/Paul030508"
   },
   "repository": "https://github.com/Paul030508/google-search-seo",
   "license": "MIT",

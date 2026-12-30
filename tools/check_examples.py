@@ -52,8 +52,27 @@ with tempfile.TemporaryDirectory() as tmp:
     assert after["html_expectations"] == {"requested": 2, "checked": 2, "conflicts": 0}
     assert [g["code"] for g in after["groups"]] == ["EXPECTED_NOINDEX"]
 
+    paired = Path(tmp) / "language examples"
+    shutil.copytree(ROOT / "examples/hreflang", paired)
+    for edited, referring in (("en", "de"), ("de", "en")):
+        page = paired / edited / "index.html"
+        original = page.read_text(encoding="utf-8")
+        link = f'<link rel="alternate" hreflang="{referring}" href="https://example.com/{referring}/">'
+        assert original.count(link) == 1
+        for omit in (False, True, False):
+            page.write_text(original.replace(link, "") if omit else original, encoding="utf-8")
+            check = invoke("seo_audit.py", paired, "--base-url", "https://example.com/", "--summary")
+            assert check["coverage"]["alternate_pages_matched"] == (3 if omit else 4)
+            assert [g["code"] for g in check["groups"]] == (["HREFLANG_RETURN"] if omit else [])
+            if omit:
+                finding = check["groups"][0]["examples"][0]
+                assert finding["file"] == f"{referring}/index.html"
+                assert f"{edited}/index.html" in finding["message"]
+
 report = invoke("gsc_compare.py", "examples/traffic/before.csv", "examples/traffic/after.csv")
 assert report["exported"]["click_change"] == -85 and report["matched"]["click_change"] == 4
+translated = invoke("gsc_compare.py", "examples/traffic/before.fr.csv", "examples/traffic/after.csv")
+assert {**translated, "tables": report["tables"]} == report
 assert report["opposite_click_directions"]
 assert report["scope_review"]["interpretation"] == "descriptive_only"
 # Keep the tiny browser demo in sync with the actual sample data.
@@ -65,4 +84,4 @@ for name, data in zip(("before", "after"), periods):
         rows = list(csv.DictReader(source))
         assert len(rows) == len(data)
         assert data == {row["Top queries"]: int(row["Clicks"]) for row in rows}
-print("PASS — four indexing combinations and two CSV samples")
+print("PASS: all examples matched the expected results")

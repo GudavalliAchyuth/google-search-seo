@@ -1,6 +1,6 @@
 {
   "name": "google-search-seo",
-  "description": "Audits, fixes and improves how websites appear in organic Google Search.",
+  "description": "Check which pages a release excludes from search and compare clicks in Search Console exports.",
   "owner": {
     "name": "Paul030508"
   },
@@ -8,7 +8,7 @@
     {
       "name": "google-search-seo",
       "source": "./",
-      "description": "Audits, fixes and improves how websites appear in organic Google Search."
+      "description": "Check which pages a release excludes from search and compare clicks in Search Console exports."
     }
   ]
 }

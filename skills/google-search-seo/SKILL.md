@@ -4,7 +4,8 @@ description: 'Audits, fixes and improves how websites appear in organic Google S
 compatibility: 'Claude.ai with code execution or Claude Code. Offline scripts use Python 3.9+ standard library. Optional local preview needs Node.js, Playwright and Chromium. Online checks require permitted network access.'
 license: 'MIT. Archived Google documentation is CC BY 4.0, see references/attribution.md.'
 metadata:
-  version: "8.2.2"
+  version: "8.2.3"
+  author: "Paul030508"
 ---
 
 # Google Search SEO
