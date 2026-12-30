@@ -9,7 +9,7 @@ In PowerShell, check that `python --version` shows Python 3.9 or newer. Keep the
 ```powershell
 git clone https://github.com/Paul030508/google-search-seo.git "SEO examples"
 Set-Location -LiteralPath 'SEO examples'
-python .\tools\check_examples.py
+python ./tools/check_examples.py
 ```
 
 ## macOS and Linux
@@ -31,7 +31,7 @@ The example runner exits with code 0 when the findings match the expected result
 To see the original indexing conflict, run the underlying audit in PowerShell.
 
 ```powershell
-python .\skills\google-search-seo\scripts\seo_audit.py .\examples\site --base-url https://example.com/ --expect-indexable pricing/index.html --expect-noindex preview/index.html --summary
+python ./skills/google-search-seo/scripts/seo_audit.py ./examples/site --base-url https://example.com/ --expect-indexable pricing/index.html --expect-noindex preview/index.html --summary
 $LASTEXITCODE
 ```
 
