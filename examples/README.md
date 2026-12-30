@@ -52,3 +52,13 @@ All four alternate links resolve to files in the build. There are no warnings. I
 ```
 
 The warning `HREFLANG_RETURN` points to **`de/index.html`**. That is where the checker followed the link to English and found the return link missing. Fix the English page by restoring the line. The warning disappears. The audit exits with 0 in both cases because a missing return link is a warning. The launch example above exits with 1 because it conflicts with an explicit indexing requirement.
+
+## French query exports
+
+[The French sample](traffic/before.fr.csv) contains the same two queries as [the English one](traffic/before.csv). Only the headers and optional metrics differ. The labels follow the [French Search Console export format](https://rogala.pro/fr/blog/quick-wins-seo-positions-11-20/). All counts are fictional.
+
+```sh
+python3 skills/google-search-seo/scripts/gsc_compare.py examples/traffic/before.fr.csv examples/traffic/after.csv
+```
+
+Compare the two click deltas. The exported rows lose 85 clicks. The single query in both files gains four. You can substitute the English file to check that the results agree. The comparison reads the French query table only. Check filters and dates separately.

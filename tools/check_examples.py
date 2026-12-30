@@ -69,6 +69,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
 report = invoke("gsc_compare.py", "examples/traffic/before.csv", "examples/traffic/after.csv")
 assert report["exported"]["click_change"] == -85 and report["matched"]["click_change"] == 4
+translated = invoke("gsc_compare.py", "examples/traffic/before.fr.csv", "examples/traffic/after.csv")
+assert {**translated, "tables": report["tables"]} == report
 assert report["opposite_click_directions"]
 assert report["scope_review"]["interpretation"] == "descriptive_only"
 # Keep the tiny browser demo in sync with the actual sample data.
