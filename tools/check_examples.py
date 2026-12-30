@@ -65,4 +65,4 @@ for name, data in zip(("before", "after"), periods):
         rows = list(csv.DictReader(source))
         assert len(rows) == len(data)
         assert data == {row["Top queries"]: int(row["Clicks"]) for row in rows}
-print("PASS — four indexing combinations and two CSV samples")
+print("PASS: all examples matched the expected results")
