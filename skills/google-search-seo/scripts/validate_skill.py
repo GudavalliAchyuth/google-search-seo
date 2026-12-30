@@ -37,11 +37,13 @@ def frontmatter_errors(text, folder):
         result.append("Use a nonempty single-quoted description shorter than 1024 characters")
     if not re.search(r'^metadata:\n  version: "[0-9]+\.[0-9]+\.[0-9]+" *$', head, re.M):
         result.append("Add a quoted version in metadata")
+    if not re.search(r'^  author: "[^"\n]+" *$', head, re.M):
+        result.append("Add a quoted author in metadata")
     compat = re.findall(r"^compatibility: +'((?:[^'\n]|'')*)' *$", head, re.M)
     if len(compat) > 1 or any(not v.strip() or len(v.replace("''", "'")) > 500 for v in compat):
         result.append("Optional compatibility must contain 1 to 500 characters")
     license_field = re.findall(r"^license: +'[^'\n]+' *$", head, re.M)
-    if len(license_field) > 1 or len(head.splitlines()) != 4 + len(compat) + len(license_field):
+    if len(license_field) > 1 or len(head.splitlines()) != 5 + len(compat) + len(license_field):
         result.append("Unexpected or duplicate frontmatter fields for this release profile")
     if not text[match.end():].strip():
         result.append("Empty skill instructions")
