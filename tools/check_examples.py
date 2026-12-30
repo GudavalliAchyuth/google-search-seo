@@ -52,6 +52,21 @@ with tempfile.TemporaryDirectory() as tmp:
     assert after["html_expectations"] == {"requested": 2, "checked": 2, "conflicts": 0}
     assert [g["code"] for g in after["groups"]] == ["EXPECTED_NOINDEX"]
 
+    paired = Path(tmp) / "language examples"
+    shutil.copytree(ROOT / "examples/hreflang", paired)
+    english = paired / "en/index.html"
+    original = english.read_text(encoding="utf-8")
+    link = '<link rel="alternate" hreflang="de" href="https://example.com/de/">'
+    assert original.count(link) == 1
+    for omit in (False, True, False):
+        english.write_text(original.replace(link, "") if omit else original, encoding="utf-8")
+        check = invoke("seo_audit.py", paired, "--base-url", "https://example.com/", "--summary")
+        assert check["coverage"]["alternate_pages_matched"] == (3 if omit else 4)
+        assert [g["code"] for g in check["groups"]] == (["HREFLANG_RETURN"] if omit else [])
+        if omit:
+            finding = check["groups"][0]["examples"][0]
+            assert finding["file"] == "de/index.html" and "en/index.html" in finding["message"]
+
 report = invoke("gsc_compare.py", "examples/traffic/before.csv", "examples/traffic/after.csv")
 assert report["exported"]["click_change"] == -85 and report["matched"]["click_change"] == 4
 assert report["opposite_click_directions"]
