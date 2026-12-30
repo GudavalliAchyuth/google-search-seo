@@ -37,11 +37,13 @@ def frontmatter_errors(text, folder):
         result.append("Use a nonempty single-quoted description shorter than 1024 characters")
     if not re.search(r'^metadata:\n  version: "[0-9]+\.[0-9]+\.[0-9]+" *$', head, re.M):
         result.append("Add a quoted version in metadata")
+    if not re.search(r'^  author: "[^"\n]+" *$', head, re.M):
+        result.append("Add a quoted author in metadata")
     compat = re.findall(r"^compatibility: +'((?:[^'\n]|'')*)' *$", head, re.M)
     if len(compat) > 1 or any(not v.strip() or len(v.replace("''", "'")) > 500 for v in compat):
         result.append("Optional compatibility must contain 1 to 500 characters")
     license_field = re.findall(r"^license: +'[^'\n]+' *$", head, re.M)
-    if len(license_field) > 1 or len(head.splitlines()) != 4 + len(compat) + len(license_field):
+    if len(license_field) > 1 or len(head.splitlines()) != 5 + len(compat) + len(license_field):
         result.append("Unexpected or duplicate frontmatter fields for this release profile")
     if not text[match.end():].strip():
         result.append("Empty skill instructions")
@@ -619,6 +621,39 @@ def main() -> int:
         ]:
             b.write_text(content, encoding="utf-8")
             evidence_case(label, "gsc_compare.py", [a,b], 2, lambda r: "error:" in r.stderr)
+        # Identical samples with different header languages must compare exactly.
+        fr_header = "Requêtes les plus fréquentes;Clics;Impressions;CTR;Position"
+        fr_rows = "\nthé;8;80;10%;4,2\ncafé;92;920;10%;2,7\n"
+        a.write_text("Top queries,Clicks,Impressions\nthé,8,80\ncafé,92,920\n", encoding="utf-8")
+        b.write_text(fr_header + fr_rows, encoding="utf-8-sig")
+
+        def equal_queries(run):
+            report = json.loads(run.stdout)
+            same = report["matched"]
+            return (report["dimension"] == "query" and same["before"] == same["after"]
+                    and same["after"]["rows"] == 2 and same["after"]["clicks"] == 100
+                    and same["after"]["impressions"] == 1000 and not report["gains"] and not report["losses"])
+
+        evidence_case("French query CSV", "gsc_compare.py", [a,b], 0, equal_queries)
+        with zipfile.ZipFile(pack_b, "w") as archive:
+            archive.writestr("Requêtes.csv", b.read_bytes())
+            archive.writestr("Filtres.csv", "Filtre,Valeur\nPage,/tea/\n")
+        evidence_case("French query ZIP", "gsc_compare.py", [a,pack_b,"--dimension","query"], 0,
+                      lambda r: equal_queries(r) and json.loads(r.stdout)["unpaired_filter_fields"] == ["page"])
+        scoped_zip(pack_a, "Page,/coffee/", 100)
+        evidence_case("French query ZIP conflicting page", "gsc_compare.py", [pack_a,pack_b], 2, stopped)
+        b.write_text(fr_header.replace("ê", "e\u0302") + fr_rows, encoding="utf-8")
+        evidence_case("decomposed French header", "gsc_compare.py", [a,b], 0, equal_queries)
+        for label, bad_header, error in (
+            ("unknown column", fr_header.replace("CTR", "Inconnu"), "extra columns"),
+            ("unknown query header", fr_header.replace("Requêtes les plus fréquentes", "Texte"), "one dimension"),
+            ("repeated click count", fr_header.replace("CTR", "Clicks"), "clicks/impressions pair"),
+            ("multiple query labels", fr_header.replace("CTR", "Top queries"), "one dimension"),
+            ("repeated optional column", fr_header.replace("CTR", "Average position"), "repeated CTR or position"),
+        ):
+            b.write_text(bad_header + fr_rows, encoding="utf-8")
+            evidence_case("French CSV rejects " + label, "gsc_compare.py", [a,b], 2,
+                          lambda r, expected=error: not r.stdout.strip() and expected in r.stderr)
         build = tmp / "Website März.zip"
 
         def website_zip(members):

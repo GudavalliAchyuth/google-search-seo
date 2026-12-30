@@ -1,0 +1,64 @@
+# Running the examples
+
+The files use example.com and fictional query counts. Run the commands from a new directory with Git and Python 3.9 or later.
+
+## Windows
+
+In PowerShell, check that `python --version` shows Python 3.9 or newer. Keep the quotes around the folder name.
+
+```powershell
+git clone https://github.com/Paul030508/google-search-seo.git "SEO examples"
+Set-Location -LiteralPath 'SEO examples'
+python ./tools/check_examples.py
+```
+
+## macOS and Linux
+
+```sh
+git clone https://github.com/Paul030508/google-search-seo.git "SEO examples"
+cd "SEO examples"
+python3 tools/check_examples.py
+```
+
+## Expected output
+
+```text
+PASS: all examples matched the expected results
+```
+
+The example runner exits with code 0 when the findings match the expected results. It makes changes only in a temporary directory.
+
+To see the original indexing conflict, run the underlying audit in PowerShell.
+
+```powershell
+python ./skills/google-search-seo/scripts/seo_audit.py ./examples/site --base-url https://example.com/ --expect-indexable pricing/index.html --expect-noindex preview/index.html --summary
+$LASTEXITCODE
+```
+
+Here, **1 is expected**. Both pages have `noindex`. The pricing page should be searchable and the preview should stay excluded. The test above removes the pricing tag from a temporary copy, checks that the preview still has its tag and verifies the click totals in [the two exports](traffic/).
+
+## A missing hreflang return link
+
+[German](hreflang/de/index.html) and [English](hreflang/en/index.html) versions of a walking map each list both language URLs. From the repository root, run the command below. In PowerShell, use `python` in place of `python3`.
+
+```sh
+python3 skills/google-search-seo/scripts/seo_audit.py examples/hreflang --base-url https://example.com/ --summary
+```
+
+All four alternate links resolve to files in the build. There are no warnings. In **`examples/hreflang/en/index.html`** remove this one line and rerun the command.
+
+```html
+<link rel="alternate" hreflang="de" href="https://example.com/de/">
+```
+
+The warning `HREFLANG_RETURN` points to **`de/index.html`**. That is where the checker followed the link to English and found the return link missing. Fix the English page by restoring the line. The warning disappears. The audit exits with 0 in both cases because a missing return link is a warning. The launch example above exits with 1 because it conflicts with an explicit indexing requirement.
+
+## French query exports
+
+[The French sample](traffic/before.fr.csv) contains the same two queries as [the English one](traffic/before.csv). Only the headers and optional metrics differ. The labels follow the [French Search Console export format](https://rogala.pro/fr/blog/quick-wins-seo-positions-11-20/). All counts are fictional.
+
+```sh
+python3 skills/google-search-seo/scripts/gsc_compare.py examples/traffic/before.fr.csv examples/traffic/after.csv
+```
+
+Compare the two click deltas. The exported rows lose 85 clicks. The single query in both files gains four. You can substitute the English file to check that the results agree. The comparison reads the French query table only. Check filters and dates separately.

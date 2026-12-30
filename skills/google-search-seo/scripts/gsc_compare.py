@@ -6,18 +6,24 @@ import io
 import json
 import re
 import sys
+import unicodedata
 import zipfile
 import zlib
 from pathlib import Path
 
 KEYS = {
     "page": ("page", "pages", "top pages", "seite", "seiten", "die häufigsten seiten", "häufigste seiten", "top-seiten"),
-    "query": ("query", "queries", "top queries", "suchanfrage", "suchanfragen", "häufigste suchanfragen", "die häufigsten suchanfragen", "top-suchanfragen"),
+    "query": ("query", "queries", "top queries", "suchanfrage", "suchanfragen",
+              "häufigste suchanfragen", "die häufigsten suchanfragen", "top-suchanfragen",
+              "requêtes les plus fréquentes"),
     "device": ("device", "devices", "gerät", "geräte"),
     "country": ("country", "countries", "land", "länder"),
 }
-COUNTS = {"clicks": ("clicks", "klicks"), "impressions": ("impressions", "impressionen")}
-OPTIONAL = {"ctr", "click-through rate", "klickrate", "position", "average position", "durchschnittliche position"}
+COUNTS = {"clicks": ("clicks", "klicks", "clics"), "impressions": ("impressions", "impressionen")}
+OPTIONAL = {
+    "ctr": ("ctr", "click-through rate", "klickrate"),
+    "position": ("position", "average position", "durchschnittliche position"),
+}
 
 
 def csv_header(text):
@@ -26,7 +32,8 @@ def csv_header(text):
     stream.seek(0)
     delimiter = max((",", ";", "\t"), key=first.count)
     reader = csv.reader(stream, delimiter=delimiter, strict=True)
-    return [s.strip().casefold() for s in next(reader, [])], reader
+    # Only normalize header spelling. Query strings and URL paths are evidence.
+    return [unicodedata.normalize("NFC", s.strip().casefold()) for s in next(reader, [])], reader
 
 
 # Only compare a small set of explicit, single-value report filters.
@@ -97,8 +104,8 @@ def read_export(path, dimension):
             if len(first) > 65536:
                 raise ValueError(f"{path.name}: header exceeds 64 KiB. Check the export.")
             columns, _ = csv_header(first.decode("utf-8-sig"))
-            if columns and columns[0] in {"filter", "filters"}:
-                if columns[1:] not in (["value"], ["wert"]):
+            if columns and columns[0] in {"filter", "filters", "filtre", "filtres"}:
+                if columns[1:] not in (["value"], ["wert"], ["valeur"]):
                     raise ValueError(f"{path.name}: unknown filter table layout. Verify the export manually.")
                 filters.append(f)
                 continue
@@ -140,8 +147,10 @@ def load_table(path, dimension=None):
     key, index = dims[0]
     if dimension and key != dimension:
         raise ValueError(f"{path.name}: expected {dimension}, found {key}.")
-    known = {i for _, i in dims + metrics}
-    if any(col not in OPTIONAL and i not in known for i, col in enumerate(header)):
+    optional = fields(OPTIONAL)
+    if len(dict(optional)) != len(optional):
+        raise ValueError(f"{path.name}: repeated CTR or position column. Use separate period exports.")
+    if len(dims) + len(metrics) + len(optional) != len(header):
         raise ValueError(f"{path.name}: extra columns. Verify the dimension and period first.")
     data = {}
     for row in reader:
