@@ -1,47 +1,33 @@
 # Contributing
 
-English and German contributions are welcome. A small, reproducible example is often the most useful contribution.
+Issues and pull requests in English or German are welcome. A few lines of fictional HTML are often enough to reproduce a false positive.
 
-## Start with one behavior
+## Report a problem
 
-- **SEO practitioners** can report a false positive with a short, fictional HTML snippet and the intended page role.
-- **Developers** can add a failing case and a control that should keep passing in `skills/google-search-seo/scripts/validate_skill.py`.
-- **Writers** can improve a workflow with a specific request, a worked example and a direct link to the relevant official source.
+Tell us what the page is for, what you ran and what you expected. For a CSV issue, include the column names and two invented rows. Remove customer data, property URLs, queries and credentials. Report vulnerabilities [privately](SECURITY.md).
 
-Good first contributions include a minimal example of a multilingual page, a missing translation in a CSV header, or a clearer explanation of one warning. Search [existing issues](https://github.com/Paul030508/google-search-seo/issues) first.
+## Change a check
 
-## Submit a change
+1. Fork the repository and create a branch from `main`.
+2. Reproduce the problem in [validate_skill.py](skills/google-search-seo/scripts/validate_skill.py). Include a similar case that should still pass.
+3. Make the smallest change that fixes the problem. For a documentation change, link the original Google page and note when you checked it.
+4. Stage any new skill files before building. The ZIP includes only tracked paths under `skills/google-search-seo/` and uses their working copies.
 
-1. Fork the repository, create a branch and reproduce the behavior with fictional data. Keep client sites, exports, keys and credentials out of commits, screenshots and reports.
-2. Keep the patch focused. Preserve the language of page copy and separate local observations from live results. For documentation changes, cite the official section and give the date you checked it.
-3. Stage new skill files before packaging. The builder includes only tracked paths under `skills/google-search-seo/` and reads their working-tree contents.
-4. Run both commands from a Git checkout using Python 3.9 or later.
+Run these commands from the repository root with Python 3.9 or later. In PowerShell, use `python` instead of `python3`.
 
 ```sh
 python3 tools/check_examples.py
 python3 tools/package.py
 ```
 
-The second command builds a standalone ZIP and tests the extracted copy. The files under `dist/` stay local. If you change the browser helper and already have Playwright and Chromium installed, also run `node skills/google-search-seo/scripts/inspect_preview.cjs --self-test`.
+The first command checks the [worked examples](examples/README.md). The second builds the ZIP in `dist/` and validates a freshly extracted copy. Keep generated files out of commits.
 
-5. Open a pull request against `main`. Include the observation, expected behavior, before/after result and checks run. Tell us which claims you could not verify.
+If you changed the optional browser inspector, run `node skills/google-search-seo/scripts/inspect_preview.cjs --self-test` with Playwright and Chromium installed. For a demo change, open [docs/index.html](docs/index.html) locally and test both languages and both reports.
 
-## Source updates
+Open a pull request against `main`. Include the result before and after the change, how to reproduce it and anything you could not verify.
 
-The handbook cites archived files by line number. For a changed Google rule, open an issue or update the relevant handbook section with the official link. Coordinate archive replacements separately so the source map, attribution, citations and tests move together. Preserve license notices.
+## Sources and review
 
-## Review and releases
+The handbook cites the Google archive by line number. Coordinate archive replacements in an issue so the source map, attribution, citations and tests stay in sync.
 
-[Paul030508](https://github.com/Paul030508) maintains this project and decides which changes are merged and released. Contributors retain copyright in their own work. Submit original contributions under the [MIT license](LICENSE). Identify any third-party material and its terms. Disclose security issues [privately](SECURITY.md).
-
-## First contributions
-
-Pick one of these small changes, check for existing work and say how you verified it.
-
-| Idea | What would make it useful |
-|---|---|
-| A French Search Console sample | Confirm the real header names, then write two fictional rows and a test for an unknown header. |
-| A multilingual release check | Supply two fictional pages with reciprocal language links and a broken version that changes only one URL. |
-| A Windows quick start | Test the commands in PowerShell, including a checkout path with spaces. Include the Python version and expected output. |
-
-The browser examples live in [docs/index.html](docs/index.html). Open the file directly. Toggle both page directives, retest, compare the two CSV scopes and switch languages. Keep the example offline and aligned with the Python output. Follow the [community guidelines](CODE_OF_CONDUCT.md).
+[Paul030508](https://github.com/Paul030508) created the project and reviews changes for release. Contributors retain copyright in their work and submit it under the [MIT license](LICENSE). Identify third-party material and its terms. Please follow the [community guidelines](CODE_OF_CONDUCT.md).
